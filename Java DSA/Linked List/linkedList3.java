@@ -30,6 +30,29 @@ class LinkList {
         head = newNode;
     }
 
+    void removeFirst() {
+        if (head == null) {
+            System.out.println("Linked list is empty ");
+        } else {
+            head = head.next;
+        }
+
+    }
+
+    void removeLast() {
+        Node temp = head;
+        if (head == null) {
+            System.out.println("Linked list is Empty ");
+        } else if (head.next == null) {
+            head = null;
+        } else {
+            while (temp.next.next != null) {
+                temp = temp.next;
+            }
+            temp.next = null;
+        }
+    }
+
     void display() {
         Node temp = head;
         if (temp == null) {
@@ -53,6 +76,10 @@ public class linkedList3 {
         list.head = a;
         list.addLast(20);
         list.addFirst(30);
+        list.addFirst(50);
+
+        list.removeFirst();
+        list.removeLast();
         list.display();
 
     }
